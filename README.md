@@ -8,12 +8,32 @@ Create a simple web app involving image gen that could help one of your clients.
 - Workflow diagram to visualise business process
 - Charcter turnaround sheets for movie / anime production
 
-## Setup steps (ask SA/SEs to help with this setup if needed)
-- in terminal, type `python3 -m venv .venv`
-- `source .venv/bin/activate`
-- `pip install -r requirements.txt`
-- `cp .env.example .env`
-- replace `OPENAI_API_KEY` in .env with actual OpenAI API Key
+## Setup steps
+1. Add your OpenAI API key
+   ```bash
+   cp .env.example .env
+   # then edit .env to set OPENAI_API_KEY
+   ```
+
+2. Install frontend and backend dependencies
+   ```bash
+   (cd backend && npm install)
+   (cd frontend && npm install)
+   ```
+
+3. Run the backend (TypeScript/Express)
+   ```bash
+   cd backend
+   npm run dev
+   ```
+
+4. Run the frontend (Vite + React + TypeScript)
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+
+The frontend expects the API at `http://localhost:5000/api/generate` by default. Override with `VITE_API_URL` if your backend runs elsewhere.
 
 ## Starter Prompt for Codex
 ```
